@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Copies the EWOR skills into the folder your coding agent reads.
- *   node install.js codex|cursor|copilot|agy        for your user
+ *   node install.js codex|cursor|copilot|antigravity  for your user
  *   node install.js <agent> --project <directory>    for one project
  *
  * Claude Code does not need this: install it as a plugin.
@@ -16,7 +16,7 @@ const path = require('path');
 // Cursor's CLI is reported to miss .agents.
 const DIRS = {
   codex: ['.agents', '.agents'],
-  agy: ['.agents', '.agents'],
+  antigravity: ['.agents', '.agents'],
   cursor: ['.cursor', '.cursor'],
   copilot: ['.copilot', '.github'],
 };

@@ -1,7 +1,7 @@
 {
   "name": "apply-ewor",
   "version": "0.1.0",
-  "description": "Claude Code plugin for EWOR fellowship applications",
+  "description": "Write, check and fill EWOR fellowship applications with a coding agent",
   "license": "MIT",
   "private": true,
   "scripts": {

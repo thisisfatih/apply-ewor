@@ -11,7 +11,7 @@ const root = path.join(__dirname, '..');
 const install = path.join(root, 'install.js');
 
 test('installed skills work on their own, also in an ES module project', () => {
-  for (const [agent, folder] of [['codex', '.agents'], ['agy', '.agents'], ['cursor', '.cursor'], ['copilot', '.github']]) {
+  for (const [agent, folder] of [['codex', '.agents'], ['antigravity', '.agents'], ['cursor', '.cursor'], ['copilot', '.github']]) {
     const project = fs.mkdtempSync(path.join(os.tmpdir(), 'ewor-'));
     fs.writeFileSync(path.join(project, 'package.json'), '{"type":"module"}');
     execFileSync('node', [install, agent, '--project', project]);

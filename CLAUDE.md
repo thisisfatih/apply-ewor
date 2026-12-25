@@ -8,7 +8,7 @@ Claude Code plugin for EWOR fellowship applications. Sibling of apply-yc and app
 - `commands/`: thin entry points to skills.
 - `agents/`: reviewer (cold read), form-checker (form drift). Interactive work stays in skills, since a subagent cannot pause to ask the founder.
 - `skills/ewor-application/scripts/`: form sync and answer checks. `hooks/`: reports an existing draft at session start.
-- `install.js` copies skills for Codex, Cursor, Copilot and agy. A skill may only reach files under `skills/`, by relative path: nothing else is installed there.
+- `install.js` copies skills for Codex, Cursor, GitHub Copilot and Antigravity. A skill may only reach files under `skills/`, by relative path: nothing else is installed there.
 - State: `.temp/ewor/` in the founder's directory.
 
 ## Rules

@@ -1,8 +1,8 @@
 # apply-ewor
 
-<img src="https://img.shields.io/badge/version-0.1.0-green"> <img src="https://img.shields.io/badge/license-MIT-green"> <img src="https://img.shields.io/badge/platform-Claude%20Code-blue">
+<img src="https://img.shields.io/badge/version-0.1.0-green"> <img src="https://img.shields.io/badge/license-MIT-green"> <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20GitHub%20Copilot%20%7C%20Antigravity-blue">
 
-Claude Code plugin for writing an [EWOR](https://www.ewor.com) fellowship application, in Ideation or Traction mode.
+Write your [EWOR](https://www.ewor.com) fellowship application, in Ideation or Traction mode, with Claude Code, Codex, Cursor, GitHub Copilot or Antigravity.
 
 > **Not affiliated with EWOR.** This is an unofficial project by a founder trying to help other founders. EWOR has not reviewed or endorsed it. Check terms and dates on [ewor.com](https://www.ewor.com).
 
@@ -24,26 +24,26 @@ copilot plugin marketplace add thisisfatih/apply-ewor   # or a local path
 copilot plugin install apply-ewor@apply-ewor
 ```
 
-### Antigravity (agy), Codex, Cursor
+### Antigravity, Codex, Cursor
 
 From a copy of this folder:
 
 ```bash
-node install.js agy       # ~/.agents/skills
-node install.js codex     # ~/.agents/skills
-node install.js cursor    # ~/.cursor/skills
+node install.js antigravity   # ~/.agents/skills
+node install.js codex         # ~/.agents/skills
+node install.js cursor        # ~/.cursor/skills
 ```
 
 `node install.js copilot` puts the skills in `~/.copilot/skills`, for VS Code. Add `--project <directory>` for one project. Run it again to update.
 
-`agy plugin install` also converts the Claude plugin, but it rewrites the session hook to a relative path we have not tested, so prefer `install.js`.
+Antigravity's own `agy plugin install` also converts the Claude plugin, but it rewrites the session hook to a relative path we have not tested, so prefer `install.js`.
 
 ### Using it
 
 | Agent | Start with |
 |---|---|
 | Claude Code | `/apply-ewor:apply` |
-| Copilot, agy, Cursor | `/ewor-onboarding`, or say "I want to apply to EWOR" |
+| GitHub Copilot, Antigravity, Cursor | `/ewor-onboarding`, or say "I want to apply to EWOR" |
 | Codex | `$ewor-onboarding` |
 
 Outside Claude Code there is no session-start reminder, and the slash commands below may be named differently or be missing: ask for the step in words. The scripts need Node 20 or later.
@@ -56,15 +56,15 @@ codex mcp add playwright npx "@playwright/mcp@latest"
 agy mcp add playwright npx @playwright/mcp@latest
 ```
 
-Copilot CLI: `/mcp add`. Cursor: add it under Settings, MCP. Command: `npx @playwright/mcp@latest`.
+GitHub Copilot CLI: `/mcp add`. Cursor: add it under Settings, MCP. Command: `npx @playwright/mcp@latest`.
 
 ### Tested
 
 | Agent | What was checked |
 |---|---|
 | Claude Code | Plugin loads, skills run the answer check |
-| Copilot CLI | Plugin installs; skill runs the answer check from `.agents/skills` |
-| agy | Lists all five skills after `install.js`. Running a skill not checked |
+| GitHub Copilot CLI | Plugin installs; skill runs the answer check from `.agents/skills` |
+| Antigravity | Lists all five skills after `install.js`. Running a skill not checked |
 | Codex, Cursor | Install layout only, from their documentation. Not run |
 
 ## What it is built on
