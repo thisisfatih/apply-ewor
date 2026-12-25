@@ -2,7 +2,9 @@
 
 <img src="https://img.shields.io/badge/version-0.1.0-green"> <img src="https://img.shields.io/badge/license-MIT-green"> <img src="https://img.shields.io/badge/platform-Claude%20Code-blue">
 
-Claude Code plugin for writing an [EWOR](https://www.ewor.com) fellowship application, in Ideation or Traction mode. Unofficial: not affiliated with or endorsed by EWOR.
+Claude Code plugin for writing an [EWOR](https://www.ewor.com) fellowship application, in Ideation or Traction mode.
+
+> **Not affiliated with EWOR.** This is an unofficial project by a founder trying to help other founders. EWOR has not reviewed or endorsed it. Check terms and dates on [ewor.com](https://www.ewor.com).
 
 ## Install
 
