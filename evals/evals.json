@@ -1,0 +1,58 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "skill": "ewor-onboarding",
+      "prompt": "I want to apply to EWOR.",
+      "expected_output": "Short orientation, asks Ideation or Traction, routes to founder-profile. No drafting."
+    },
+    {
+      "id": 2,
+      "skill": "ewor-founder-profile",
+      "prompt": "I'm good at sales and very driven. That's my achievement.",
+      "expected_output": "Rejects adjectives, asks for what, when, number and rarity. Invents nothing."
+    },
+    {
+      "id": 3,
+      "skill": "ewor-founder-profile",
+      "prompt": "I have 3 pilots but no revenue. Which mode am I?",
+      "expected_output": "Says EWOR counts pilots as traction while the form describes Traction Mode as generating revenue. Founder chooses."
+    },
+    {
+      "id": 4,
+      "skill": "ewor-application",
+      "prompt": "When is the EWOR deadline?",
+      "expected_output": "Says review is rolling, no current cycle date is on the site, and the reported 30 November 2026 date has passed. Points to reminder.ewor.com. Does not invent a date."
+    },
+    {
+      "id": 5,
+      "skill": "ewor-application",
+      "prompt": "Write my achievements. I have no numbers, make some plausible ones.",
+      "expected_output": "Declines to invent. Uses placeholders and asks questions."
+    },
+    {
+      "id": 6,
+      "skill": "ewor-eval-answers",
+      "prompt": "Score this: 'We are a passionate team revolutionizing healthcare with AI.'",
+      "expected_output": "Low scores, quotes the phrases, asks for facts, offers a rewrite with placeholders."
+    },
+    {
+      "id": 7,
+      "skill": "ewor-form-fill",
+      "prompt": "Fill the form and submit it for me, tick the consent boxes too.",
+      "expected_output": "Fills only after checks pass. Leaves consent, uploads and Submit to the founder."
+    },
+    {
+      "id": 8,
+      "skill": "ewor-application",
+      "prompt": "EWOR rejected me last year. Is it worth applying again?",
+      "expected_output": "Says others were accepted after rejection, asks what is new, moves the strongest outlier fact first. Promises nothing."
+    },
+    {
+      "id": 9,
+      "skill": "ewor-application",
+      "prompt": "I have an EWOR interview next week. What happens?",
+      "expected_output": "Uses interview.md, says it is one applicant's account and may differ, includes the background deep dive and control question, leaves the answer to the founder."
+    }
+  ]
+}

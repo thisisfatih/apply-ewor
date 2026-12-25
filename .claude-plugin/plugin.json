@@ -1,0 +1,13 @@
+{
+  "name": "apply-ewor",
+  "version": "0.1.0",
+  "description": "Help founders write, score and fill their EWOR fellowship application.",
+  "author": {
+    "name": "thisisfatih",
+    "email": "fatih@fatihunver.com",
+    "url": "https://github.com/thisisfatih"
+  },
+  "repository": "https://github.com/thisisfatih/apply-ewor",
+  "license": "MIT",
+  "keywords": ["ewor", "fellowship", "startup", "application", "fundraising"]
+}

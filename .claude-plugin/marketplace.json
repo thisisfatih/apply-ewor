@@ -1,0 +1,18 @@
+{
+  "name": "apply-ewor",
+  "description": "Help founders write, score and fill their EWOR fellowship application.",
+  "owner": {
+    "name": "thisisfatih",
+    "email": "fatih@fatihunver.com",
+    "url": "https://github.com/thisisfatih"
+  },
+  "plugins": [
+    {
+      "name": "apply-ewor",
+      "source": "./",
+      "description": "Help founders write, score and fill their EWOR fellowship application.",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}

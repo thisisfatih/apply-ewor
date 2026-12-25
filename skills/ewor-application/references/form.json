@@ -1,0 +1,812 @@
+{
+  "main": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "Dropdown",
+      "options": [
+        "<none>",
+        "Prof.",
+        "Dr."
+      ]
+    },
+    {
+      "key": "first_name",
+      "label": "First Name",
+      "type": "ShortAnswer",
+      "required": true
+    },
+    {
+      "key": "preferred_name",
+      "label": "Preferred Name (if different from your first name)",
+      "type": "ShortAnswer",
+      "max": 100
+    },
+    {
+      "key": "middle_name",
+      "label": "Middle Name",
+      "type": "ShortAnswer"
+    },
+    {
+      "key": "last_name",
+      "label": "Last Name",
+      "type": "ShortAnswer",
+      "required": true
+    },
+    {
+      "key": "email",
+      "label": "Email Address",
+      "type": "EmailInput",
+      "required": true
+    },
+    {
+      "key": "gender",
+      "label": "Gender",
+      "type": "Dropdown",
+      "required": true,
+      "options": [
+        "Male",
+        "Female",
+        "Non-binary",
+        "Prefer not to say",
+        "Unknown"
+      ]
+    },
+    {
+      "key": "date_of_birth",
+      "label": "Date of Birth",
+      "type": "DatePicker",
+      "required": true
+    },
+    {
+      "key": "country_of_birth",
+      "label": "Country of Birth",
+      "type": "Dropdown",
+      "required": true,
+      "allowOther": true
+    },
+    {
+      "key": "country_of_residence",
+      "label": "Country of Residence",
+      "type": "Dropdown",
+      "required": true,
+      "allowOther": true
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "type": "URLInput",
+      "required": true,
+      "pattern": "^(https?:\\/\\/)?([a-z]{2,3}\\.)?(m\\.)?(linkedin|xing)\\.(com|[a-z]{2,3})(\\/.*)?$"
+    },
+    {
+      "key": "github",
+      "label": "Github Profile",
+      "type": "ShortAnswer",
+      "pattern": "^(https?:\\/\\/)?([a-z]{2,3}\\.)?(m\\.)?(github)\\.(com|io|gist\\.github)(\\/.*)?$"
+    },
+    {
+      "key": "cv",
+      "label": "CV",
+      "type": "FileUpload",
+      "manual": true,
+      "hint": "max 5 file(s), 10 MB each"
+    },
+    {
+      "key": "mode",
+      "label": "What mode are you in?",
+      "type": "Dropdown",
+      "required": true,
+      "options": [
+        "Ideation Mode",
+        "Traction Mode"
+      ]
+    },
+    {
+      "key": "achievements",
+      "label": "Please share your biggest achievements, quantifying them with data and numbers whenever possible.",
+      "type": "LongAnswer",
+      "hint": "(No character limit) We are looking for what makes you an outlier, so please include anything that stands out, including from childhood (eg, National chess champion at 13, Olympic show-jumper at age 19, exited a company at 22, etc).",
+      "required": true
+    },
+    {
+      "key": "education_level",
+      "label": "What is the highest level of education you have completed or are currently pursuing?",
+      "type": "Dropdown",
+      "required": true,
+      "options": [
+        "Primary Education",
+        "Secondary Education",
+        "Vocational Education",
+        "Bachelor's or equivalent",
+        "Master's or equivalent",
+        "Doctorate or equivalent"
+      ]
+    },
+    {
+      "key": "field_of_study",
+      "label": "What is your field of study?",
+      "type": "ShortAnswer",
+      "hint": "e.g., Engineering, Business, Biology, etc.",
+      "required": true,
+      "when": {
+        "any": [
+          {
+            "key": "education_level",
+            "eq": "Bachelor's or equivalent"
+          },
+          {
+            "key": "education_level",
+            "eq": "Master's or equivalent"
+          },
+          {
+            "key": "education_level",
+            "eq": "Doctorate or equivalent"
+          }
+        ]
+      }
+    },
+    {
+      "key": "institutions",
+      "label": "Which institution(s) did you attend or are you currently attending?",
+      "type": "MultiSelect",
+      "hint": "Select from the list. If your institution is not listed, choose \"Other\" and specify below.",
+      "required": true,
+      "maxChoices": 3,
+      "when": {
+        "key": "field_of_study",
+        "filled": true
+      }
+    },
+    {
+      "key": "institution_other",
+      "label": "Please specify the name of the institution(s) you received your degree(s) from or where you are currently studying.",
+      "type": "ShortAnswer",
+      "when": {
+        "key": "institutions",
+        "includes": "Other"
+      }
+    },
+    {
+      "key": "founded_before",
+      "label": "Have you previously co-founded or founded a startup?",
+      "type": "Dropdown",
+      "hint": "This refers to any startups you may have founded in the past, not the one you are applying to EWOR with.",
+      "required": true,
+      "options": [
+        "Yes, I (co-)founded one or more startups",
+        "No, I have not (co-)founded startups before"
+      ]
+    },
+    {
+      "key": "previous_startups",
+      "label": "Your previous startup(s).",
+      "type": "RecordPicker",
+      "required": true,
+      "when": {
+        "key": "founded_before",
+        "eq": "Yes, I (co-)founded one or more startups"
+      }
+    },
+    {
+      "key": "has_startup_name",
+      "label": "Do you have a name (temporary or committed) for your startup?",
+      "type": "Dropdown",
+      "hint": "If you haven’t incorporated yet or are still exploring names, feel free to share a temporary name.",
+      "required": true,
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "when": {
+        "key": "mode",
+        "eq": "Ideation Mode"
+      }
+    },
+    {
+      "key": "startup_name",
+      "label": "What is the name of your current startup?",
+      "type": "ShortAnswer",
+      "required": true,
+      "max": 80,
+      "when": {
+        "any": [
+          {
+            "key": "has_startup_name",
+            "eq": "Yes"
+          },
+          {
+            "key": "mode",
+            "eq": "Traction Mode"
+          }
+        ]
+      }
+    },
+    {
+      "key": "startup_description",
+      "label": "Please describe your startup in 1-2 sentences.",
+      "type": "ShortAnswer",
+      "hint": "Example: At [startup], we democratise software creation by giving everyone with an internet connection the power to generate working software by describing it in natural language."
+    },
+    {
+      "key": "role",
+      "label": "What is your role at the startup?",
+      "type": "Dropdown",
+      "allowOther": true,
+      "options": [
+        "CEO",
+        "CTO",
+        "COO",
+        "CFO",
+        "CCO",
+        "CPO",
+        "CMO",
+        "CSO"
+      ]
+    },
+    {
+      "key": "started_on",
+      "label": "When did you start working on this opportunity?",
+      "type": "DatePicker",
+      "hint": "If you don't know the exact date, a rough estimate is enough.",
+      "required": true
+    },
+    {
+      "key": "incorporated",
+      "label": "Have you already incorporated your startup?",
+      "type": "Dropdown",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "when": {
+        "key": "has_startup_name",
+        "eq": "Yes"
+      }
+    },
+    {
+      "key": "incorporation_country",
+      "label": "In which country have you incorporated your startup?",
+      "type": "Dropdown",
+      "when": {
+        "key": "incorporated",
+        "eq": "Yes"
+      }
+    },
+    {
+      "key": "website",
+      "label": "Please provide the link to your website (if applicable).",
+      "type": "URLInput"
+    },
+    {
+      "key": "pitch_deck",
+      "label": "Please upload your (draft) pitch deck.",
+      "type": "FileUpload",
+      "hint": "Any materials that can help us better understand your work are greatly appreciated. max 1 file(s), 50 MB each",
+      "manual": true,
+      "when": {
+        "key": "mode",
+        "eq": "Ideation Mode"
+      }
+    },
+    {
+      "key": "pitch_deck_2",
+      "label": "Please upload your (draft) pitch deck.",
+      "type": "FileUpload",
+      "hint": "Any materials that can help us better understand your work are greatly appreciated. max 1 file(s), 50 MB each",
+      "required": true,
+      "manual": true,
+      "when": {
+        "key": "mode",
+        "eq": "Traction Mode"
+      }
+    },
+    {
+      "key": "deck_password",
+      "label": "If your pitch deck is password protected, please enter the password below.",
+      "type": "ShortAnswer",
+      "when": {
+        "any": [
+          {
+            "key": "pitch_deck",
+            "filled": true
+          },
+          {
+            "key": "pitch_deck_2",
+            "filled": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "competitors",
+      "label": "Who are your main competitors?",
+      "type": "LongAnswer",
+      "hint": "(max 750 characters)",
+      "max": 750
+    },
+    {
+      "key": "differentiation",
+      "label": "What sets your solution, tech, team and/or approach apart from the competition?",
+      "type": "LongAnswer",
+      "hint": "(max 750 characters)",
+      "max": 750
+    },
+    {
+      "key": "traction",
+      "label": "Please outline as specifically as possible the current traction of your startup.",
+      "type": "LongAnswer",
+      "hint": "In your answer, please try to be succinct and focus on numbers and facts. We don’t need any explanations. We want to understand what you have achieved already, which may include: ARR/MRR, unit economics, # of customers, # of users, funding raised, parents registered, advisors onboarded, technical problems solved, etc. - anything you believe shows that you have made meaningful progress counts. (max 750 characters)",
+      "max": 750
+    },
+    {
+      "key": "has_cofounders",
+      "label": "Do you have co-founders working on the startup with you?",
+      "type": "Dropdown",
+      "options": [
+        "No, it is just me at the moment",
+        "Yes, I have one or more co-founders"
+      ]
+    },
+    {
+      "key": "cofounders",
+      "label": "Your Co-founder(s)",
+      "type": "RecordPicker",
+      "required": true,
+      "when": {
+        "key": "has_cofounders",
+        "eq": "Yes, I have one or more co-founders"
+      }
+    },
+    {
+      "key": "raising_now",
+      "label": "Are you currently raising funding for your startup?",
+      "type": "Dropdown",
+      "required": true,
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "key": "post_money_eur",
+      "label": "At what post-money valuation?",
+      "type": "NumberInput",
+      "hint": "Please indicate the amount in € (EUR).",
+      "required": true,
+      "when": {
+        "key": "raising_now",
+        "eq": "Yes"
+      }
+    },
+    {
+      "key": "raise_amount_eur",
+      "label": "How much do you plan to raise?",
+      "type": "NumberInput",
+      "hint": "Please indicate the amount in € (EUR).",
+      "required": true,
+      "when": {
+        "key": "raising_now",
+        "eq": "Yes"
+      }
+    },
+    {
+      "key": "raised_before",
+      "label": "Have you already raised funding for this startup?",
+      "type": "Dropdown",
+      "required": true,
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "key": "funding_types",
+      "label": "What type of funding have you raised?",
+      "type": "MultiSelect",
+      "required": true,
+      "maxChoices": 2,
+      "options": [
+        "Dilutive funding",
+        "Non-dilutive funding"
+      ],
+      "when": {
+        "key": "raised_before",
+        "eq": "Yes"
+      }
+    },
+    {
+      "key": "dilutive_sources",
+      "label": "From whom have you raised dilutive funding for your current startup?",
+      "type": "MultiSelect",
+      "options": [
+        "Accelerator(s)",
+        "Angel(s)",
+        "VC(s)",
+        "Other"
+      ],
+      "when": {
+        "key": "funding_types",
+        "includes": "Dilutive funding"
+      }
+    },
+    {
+      "key": "accelerators",
+      "label": "Please select from which accelerator(s) you have raised funding for your current startup.",
+      "type": "MultiSelect",
+      "options": [
+        "500 Startups",
+        "Antler",
+        "Entrepreneur First",
+        "MassChallenge",
+        "Plug and Play",
+        "StartX",
+        "Techstars",
+        "Y Combinator",
+        "Other"
+      ],
+      "when": {
+        "key": "dilutive_sources",
+        "includes": "Accelerator(s)"
+      }
+    },
+    {
+      "key": "specify",
+      "label": "Please specify:",
+      "type": "ShortAnswer",
+      "when": {
+        "key": "dilutive_sources",
+        "includes": "Other"
+      }
+    },
+    {
+      "key": "specify_2",
+      "label": "Please specify:",
+      "type": "ShortAnswer",
+      "when": {
+        "key": "accelerators",
+        "includes": "Other"
+      }
+    },
+    {
+      "key": "non_dilutive_detail",
+      "label": "How much non-dilutive funding have you raised for your startup and at what valuation?",
+      "type": "LongAnswer",
+      "hint": "(max 750 characters) Please specify the type(s) of non-dilutive funding you have secured and the sources.",
+      "required": true,
+      "max": 750,
+      "when": {
+        "key": "funding_types",
+        "includes": "Non-dilutive funding"
+      }
+    },
+    {
+      "key": "last_round_detail",
+      "label": "Please share anything else we should know about your most recent round.",
+      "type": "LongAnswer",
+      "hint": "(max 750 characters) Please include the valuation at which you raised funds.",
+      "required": true,
+      "max": 750,
+      "when": {
+        "key": "funding_types",
+        "includes": "Dilutive funding"
+      }
+    },
+    {
+      "key": "video_url",
+      "label": "Link to your Video",
+      "type": "URLInput",
+      "hint": "Please provide a publicly accessible link from YouTube Shorts, Loom, or any other platform of your choice.",
+      "required": true,
+      "unreadCondition": true,
+      "recorder": true
+    },
+    {
+      "key": "anything_else",
+      "label": "Is there anything else you want to share with us?",
+      "type": "LongAnswer",
+      "hint": "(max 750 characters) Please include any evidence of the funding information provided (press articles, etc.) and feel free to add additional information that might be relevant to your application, such as other details about yourself, your co-founders, your market, competition, or anything else you believe is important.",
+      "max": 750
+    },
+    {
+      "key": "heard_from",
+      "label": "How did you hear about us?",
+      "type": "Dropdown",
+      "required": true,
+      "options": [
+        "Someone referred me to EWOR",
+        "I attended an event hosted by or attended by EWOR",
+        "A job post on LinkedIn, Indeed or similar website",
+        "A post on Social Media (e.g. Instagram, TikTok or LinkedIn)",
+        "Someone I know mentioned EWOR",
+        "Online Research",
+        "EWOR's Been There, Done That podcast",
+        "Other"
+      ]
+    },
+    {
+      "key": "specify_3",
+      "label": "Please specify",
+      "type": "ShortAnswer",
+      "when": {
+        "any": [
+          {
+            "key": "heard_from",
+            "eq": "Other"
+          },
+          {
+            "key": "heard_from",
+            "eq": "A job post on LinkedIn, Indeed or similar website"
+          },
+          {
+            "key": "heard_from",
+            "eq": "A post on Social Media (e.g. Instagram, TikTok or LinkedIn)"
+          },
+          {
+            "key": "heard_from",
+            "eq": "Online Research"
+          },
+          {
+            "key": "heard_from",
+            "eq": "Someone I know mentioned EWOR"
+          }
+        ]
+      }
+    },
+    {
+      "key": "referrer",
+      "label": "Who referred you to EWOR?",
+      "type": "ShortAnswer",
+      "required": true,
+      "max": 100,
+      "when": {
+        "key": "heard_from",
+        "eq": "Someone referred me to EWOR"
+      }
+    },
+    {
+      "key": "event",
+      "label": "Which event was this?",
+      "type": "ShortAnswer",
+      "required": true,
+      "max": 100,
+      "when": {
+        "key": "heard_from",
+        "eq": "I attended an event hosted by or attended by EWOR"
+      }
+    },
+    {
+      "key": "consent_processing",
+      "label": "I consent to EWOR storing and processing my personal data in accordance with the EWOR privacy policy .",
+      "type": "Checkbox",
+      "required": true,
+      "manual": true
+    },
+    {
+      "key": "consent_contact",
+      "label": "I consent to EWOR contacting me via email and phone regarding the status of my application.",
+      "type": "Checkbox",
+      "required": true,
+      "manual": true
+    },
+    {
+      "key": "consent_newsletter",
+      "label": "(Optional) I consent to receiving the EWOR Signals - EWOR's monthly newsletter.",
+      "type": "Checkbox",
+      "manual": true
+    },
+    {
+      "key": "consent_fellows",
+      "label": "(Optional) I consent to EWOR sharing my information with EWOR Fellows so that they can reach out to me for opportunities within their startup (including but not limited to co-founding opportunities and employment opportunities).",
+      "type": "Checkbox",
+      "manual": true
+    },
+    {
+      "key": "consent_partners",
+      "label": "(Optional) I consent to EWOR sharing my profile with prestigious startup programs or partner organizations for funding opportunities.",
+      "type": "Checkbox",
+      "manual": true
+    }
+  ],
+  "cofounders": [
+    {
+      "key": "first_name",
+      "label": "First Name",
+      "type": "ShortAnswer",
+      "required": true,
+      "group": "cofounders"
+    },
+    {
+      "key": "last_name",
+      "label": "Last Name",
+      "type": "ShortAnswer",
+      "required": true,
+      "group": "cofounders"
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "type": "EmailInput",
+      "required": true,
+      "group": "cofounders"
+    },
+    {
+      "key": "country_of_residence",
+      "label": "Country of Residence",
+      "type": "Dropdown",
+      "required": true,
+      "group": "cofounders"
+    },
+    {
+      "key": "gender",
+      "label": "Gender",
+      "type": "Dropdown",
+      "required": true,
+      "options": [
+        "Male",
+        "Female",
+        "Non-binary",
+        "Prefer not to say",
+        "Unknown"
+      ],
+      "group": "cofounders"
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn Profile",
+      "type": "ShortAnswer",
+      "required": true,
+      "pattern": "^(https?:\\/\\/)?([a-z]{2,3}\\.)?(m\\.)?(linkedin|xing)\\.(com|[a-z]{2,3})(\\/.*)?$",
+      "group": "cofounders"
+    },
+    {
+      "key": "github",
+      "label": "Github Profile",
+      "type": "ShortAnswer",
+      "group": "cofounders"
+    },
+    {
+      "key": "role",
+      "label": "What is [name]'s role at the startup?",
+      "type": "Dropdown",
+      "required": true,
+      "allowOther": true,
+      "options": [
+        "CEO",
+        "CTO",
+        "CPO",
+        "COO",
+        "CMO",
+        "CSO",
+        "CLO"
+      ],
+      "group": "cofounders"
+    },
+    {
+      "key": "achievements",
+      "label": "What are [name] 's biggest achievements?",
+      "type": "ShortAnswer",
+      "hint": "Please share their biggest achievements, quantifying them with data and numbers whenever possible.* (No character limit) We are looking for rare, out-of-distribution achievements, such as National chess champion at 13, Olympic show-jumper at age 19, exited a company at 22. Anything that is rare/untypical counts: Money he earned early in life, tech they have built early, awards they have won, etc.",
+      "required": true,
+      "max": 750,
+      "group": "cofounders"
+    }
+  ],
+  "previous_startups": [
+    {
+      "key": "startup_name",
+      "label": "What is the name of the startup you co-founded?",
+      "type": "ShortAnswer",
+      "required": true,
+      "group": "previous_startups"
+    },
+    {
+      "key": "startup_description",
+      "label": "Please describe [name] in 1-2 sentences.",
+      "type": "ShortAnswer",
+      "hint": "At [startup], we democratise software creation by giving everyone with an internet connection the power to generate working software by describing it in natural language.",
+      "group": "previous_startups"
+    },
+    {
+      "key": "funding_raised_eur",
+      "label": "How much funding (in total) have you raised for your startup?",
+      "type": "NumberInput",
+      "hint": "Please indicate the amount in € (EUR).",
+      "required": true,
+      "unless": {
+        "key": "funding_undisclosed",
+        "eq": true
+      },
+      "group": "previous_startups"
+    },
+    {
+      "key": "funding_undisclosed",
+      "label": "Funding details cannot be disclosed",
+      "type": "Checkbox",
+      "group": "previous_startups"
+    },
+    {
+      "key": "status",
+      "label": "What is the current status of your startup?",
+      "type": "Dropdown",
+      "required": true,
+      "options": [
+        "Failed",
+        "Operational",
+        "Sold"
+      ],
+      "group": "previous_startups"
+    },
+    {
+      "key": "failure_lessons",
+      "label": "Can you tell us why your startup failed? What lessons have you learned?",
+      "type": "LongAnswer",
+      "required": true,
+      "when": {
+        "key": "status",
+        "eq": "Failed"
+      },
+      "group": "previous_startups"
+    },
+    {
+      "key": "proudest",
+      "label": "What are you most proud of having achieved with your startup?",
+      "type": "LongAnswer",
+      "required": true,
+      "when": {
+        "any": [
+          {
+            "key": "status",
+            "eq": "Operational"
+          },
+          {
+            "key": "status",
+            "eq": "Sold"
+          }
+        ]
+      },
+      "group": "previous_startups"
+    },
+    {
+      "key": "your_contribution",
+      "label": "What did you make happen at [name]?",
+      "type": "LongAnswer",
+      "hint": "Describe your role and let us know which projects, features, or milestones relied on you to move forward.",
+      "required": true,
+      "when": {
+        "any": [
+          {
+            "key": "status",
+            "eq": "Operational"
+          },
+          {
+            "key": "status",
+            "eq": "Sold"
+          }
+        ]
+      },
+      "group": "previous_startups"
+    },
+    {
+      "key": "sale_valuation",
+      "label": "What was the valuation at which your startup was sold?",
+      "type": "Dropdown",
+      "required": true,
+      "options": [
+        "€0 - €1 million",
+        "€1 million - €2 million",
+        "€2 million - €5 million",
+        "€5 million - €10 million",
+        "€10 million - €50 million",
+        "€50 million - €100 million",
+        "More then €100 million",
+        "Cannot disclose"
+      ],
+      "when": {
+        "key": "status",
+        "eq": "Sold"
+      },
+      "group": "previous_startups"
+    }
+  ]
+}

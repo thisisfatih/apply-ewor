@@ -1,0 +1,22 @@
+{
+  "name": "apply-ewor",
+  "version": "0.1.0",
+  "description": "Claude Code plugin for EWOR fellowship applications",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "lint": "eslint hooks skills tests install.js",
+    "test": "node --test tests/*.test.js",
+    "validate": "npm run lint && npm test",
+    "sync-form": "node skills/ewor-application/scripts/sync-form.js",
+    "check-form": "node skills/ewor-application/scripts/sync-form.js --check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
+  }
+}
